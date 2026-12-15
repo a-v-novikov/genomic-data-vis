@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="100mm"
+   height="100mm"
+   viewBox="0 0 100 100"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   sodipodi:docname="depth.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="0.70110129"
+     inkscape:cx="397.23219"
+     inkscape:cy="218.94126"
+     inkscape:window-width="1920"
+     inkscape:window-height="1008"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1">
+    <inkscape:path-effect
+       effect="perspective-envelope"
+       up_left_point="29.49,5.9794655"
+       up_right_point="70.507889,5.9794655"
+       down_left_point="29.492305,94.020537"
+       down_right_point="70.507889,94.020537"
+       id="path-effect2"
+       is_visible="true"
+       lpeversion="1"
+       deform_type="perspective"
+       horizontal_mirror="false"
+       vertical_mirror="false"
+       overflow_perspective="false" />
+  </defs>
+  <path
+     d="M 27.48513,29.492111 5.9794657,49.994218 27.480996,70.507695 l 10e-4,-10.312549 h 45.036011 l 0.001,10.312549 21.50153,-20.513477 -21.505148,-20.502107 0.001,10.312549 H 27.484096 Z"
+     style="display:none;fill:#ff0000;fill-opacity:0;stroke:#ff0000;stroke-width:0.529167"
+     id="path2"
+     inkscape:label="basearrow" />
+  <g
+     inkscape:label="dept"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <path
+       d="M 70.507889,27.486043 50.00463,5.9794655 29.490563,27.481909 l 10.312987,10e-4 8.83e-4,45.036011 -10.312691,0.001 20.51404,21.500617 20.502107,-21.504235 -10.312691,0.001 -2.96e-4,-45.032293 z"
+       style="fill:#ff0000;fill-opacity:0;stroke:#ff0000;stroke-width:0.529167"
+       id="path2-9"
+       inkscape:label="basearrow"
+       inkscape:path-effect="#path-effect2"
+       inkscape:original-d="M 70.507889,27.48513 50.005782,5.9794655 29.492305,27.480996 l 10.312549,10e-4 v 45.036011 l -10.312549,0.001 20.513477,21.50153 20.502107,-21.505148 -10.312549,0.001 V 27.484096 Z" />
+  </g>
+  <g
+     inkscape:label="horz"
+     inkscape:groupmode="layer"
+     id="layer1-6"
+     transform="translate(-11.681513,-2.680507)"
+     style="display:none">
+    <path
+       d="m 39.166643,32.172618 -21.505664,20.502107 21.50153,20.513477 10e-4,-10.312549 H 84.19952 l 10e-4,10.312549 21.50153,-20.513477 -21.505148,-20.502107 0.001,10.312549 H 39.165609 Z"
+       style="fill:#ff0000;fill-opacity:0;stroke:#ff0000;stroke-width:0.529167"
+       id="path2-9-2"
+       inkscape:label="basearrow" />
+  </g>
+  <g
+     inkscape:label="vert"
+     inkscape:groupmode="layer"
+     id="layer1-7"
+     transform="translate(-11.681513,-2.680507)"
+     style="display:none">
+    <path
+       d="M 82.189402,30.165637 61.687295,8.6599727 41.173818,30.161503 l 10.312549,0.001 v 45.036011 l -10.312549,10e-4 20.513477,21.50153 20.502107,-21.505148 -10.312549,10e-4 V 30.164603 Z"
+       style="display:inline;fill:#ff0000;fill-opacity:0;stroke:#ff0000;stroke-width:0.529167"
+       id="path2-9-9"
+       inkscape:label="basearrow" />
+  </g>
+</svg>

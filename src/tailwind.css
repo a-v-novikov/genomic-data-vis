@@ -1,0 +1,126 @@
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap");
+@import "tailwindcss";
+
+@utility all-small-caps {
+  font-variant: all-small-caps;
+}
+
+@utility small-caps {
+  font-variant: small-caps;
+}
+
+/* Animation of hover buttons for timeline */
+@property --timeline-btn-glow-size {
+  syntax: '<percentage>';
+  initial-value: 0%;
+  inherits: false;
+}
+
+@keyframes timeline-btn-pulse {
+  0% {
+    --timeline-btn-glow-size: 0%;
+  }
+  100% {
+    --timeline-btn-glow-size: 50%;
+  }
+}
+
+@utility timeline-btn-anim {
+  animation: timeline-btn-pulse 1.5s ease-in infinite alternate;
+}
+
+@keyframes chapter-opacity-fade {
+  from {
+    opacity: 0;
+  } to {
+    opacity: 1;
+  }
+}
+
+@utility chapter-opacity-fade-anim {
+  animation: chapter-opacity-fade 0.5s ease-out 1
+}
+
+@layer base {
+  html,
+  body {
+    @apply h-full w-full font-serif text-[17px/1.5] leading-[1.15] text-(--theme-text);
+  }
+
+  ul {
+    @apply list-inside;
+  }
+
+  button {
+    @apply border-none bg-(--theme-gray-05) text-(--theme-gray-80) cursor-pointer rounded-(--theme-border-r) uppercase;
+  }
+
+  button:hover:enabled {
+    @apply bg-(--theme-gray-10);
+  }
+
+  button:disabled {
+    @apply cursor-default opacity-[0.6];
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h4 {
+    @apply font-[700] mt-0 mb-[0.25rem];
+  }
+
+  h1 {
+    @apply text-4xl;
+  }
+
+  h2 {
+    @apply text-3xl;
+  }
+
+  h4 {
+    @apply text-lg text-(--theme-gray-40) capitalize small-caps;
+  }
+
+  p {
+    @apply text-lg;
+  }
+}
+
+@theme {
+  --marker-box-w: "□";
+  --marker-box-b: "■";
+
+  --theme-text: #323539;
+
+  --theme-red: #ef4444;
+  --theme-blue: #60a5fa;
+
+  --theme-gray-0: color-mix(in oklab, #0e0e0e 0%, #fdfdfd 100%);
+  --theme-gray-05: color-mix(in oklab, #0e0e0e 5%, #fdfdfd 95%);
+  --theme-gray-10: color-mix(in oklab, #0e0e0e 10%, #fdfdfd 90%);
+  --theme-gray-20: color-mix(in oklab, #0e0e0e 20%, #fdfdfd 80%);
+  --theme-gray-30: color-mix(in oklab, #0e0e0e 30%, #fdfdfd 70%);
+  --theme-gray-40: color-mix(in oklab, #0e0e0e 40%, #fdfdfd 60%);
+  --theme-gray-50: color-mix(in oklab, #0e0e0e 50%, #fdfdfd 50%);
+  --theme-gray-60: color-mix(in oklab, #0e0e0e 60%, #fdfdfd 40%);
+  --theme-gray-70: color-mix(in oklab, #0e0e0e 70%, #fdfdfd 30%);
+  --theme-gray-80: color-mix(in oklab, #0e0e0e 80%, #fdfdfd 20%);
+  --theme-gray-90: color-mix(in oklab, #0e0e0e 90%, #fdfdfd 10%);
+  --theme-gray-100: color-mix(in oklab, #0e0e0e 100%, #fdfdfd 0%);
+
+  --theme-border-r: 7px;
+
+  --space-sm: 5px;
+  --space-md: 8px;
+  --space-lg: 14px;
+  --space-xl: 22px;
+  --space-2x: 34px;
+  --space-3x: 49px;
+
+  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
+  /*--sans-serif: "Inter Variable", ui-sans-serif, sans-serif;
+  --monospace: "Spline Sans Mono Variable", Menlo, Consolas, monospace;
+  --monospace-font: 14px/1.5 var(--monospace); */
+}

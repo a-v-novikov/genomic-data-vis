@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="100mm"
+   height="100mm"
+   viewBox="0 0 100 100"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   sodipodi:docname="dpth.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="1.9830139"
+     inkscape:cx="112.70723"
+     inkscape:cy="165.65693"
+     inkscape:window-width="1920"
+     inkscape:window-height="1008"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1">
+    <inkscape:path-effect
+       effect="perspective-envelope"
+       up_left_point="36.829519,5.6"
+       up_right_point="62.769248,5.6"
+       down_left_point="3.606731,94.020537"
+       down_right_point="95.992036,94.020537"
+       id="path-effect2"
+       is_visible="true"
+       lpeversion="1"
+       deform_type="perspective"
+       horizontal_mirror="false"
+       vertical_mirror="false"
+       overflow_perspective="false" />
+  </defs>
+  <g
+     inkscape:label="dept"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <path
+       d="m 65.760476,20.495027 -15.755828,-5.87582 -15.762384,5.87445 7.924385,3.31e-4 -6.314866,26.95769 -14.312573,0.0011 28.474662,37.787215 28.447169,-37.791126 -14.31114,0.0011 -6.314292,-26.955244 z"
+       style="fill:#1a1a1a;fill-opacity:0;stroke:#000000;stroke-width:0.473295;stroke-opacity:1"
+       id="path2-9"
+       inkscape:label="basearrow" />
+  </g>
+</svg>
