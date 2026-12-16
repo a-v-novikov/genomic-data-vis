@@ -1,5 +1,5 @@
-import { ChapterFrame } from "../common/frame_chapter";
-import { PhaseFrame } from "../common/frame_phase";
+import { ChapterFrame } from "../components/frame_chapter";
+import { PhaseFrame } from "../components/frame_phase";
 
 export function Chapter02() {
   return (

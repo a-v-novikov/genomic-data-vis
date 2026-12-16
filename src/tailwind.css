@@ -1,46 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap");
 @import "tailwindcss";
 
-@utility all-small-caps {
-  font-variant: all-small-caps;
-}
-
-@utility small-caps {
-  font-variant: small-caps;
-}
-
-/* Animation of hover buttons for timeline */
-@property --timeline-btn-glow-size {
-  syntax: '<percentage>';
-  initial-value: 0%;
-  inherits: false;
-}
-
-@keyframes timeline-btn-pulse {
-  0% {
-    --timeline-btn-glow-size: 0%;
-  }
-  100% {
-    --timeline-btn-glow-size: 50%;
-  }
-}
-
-@utility timeline-btn-anim {
-  animation: timeline-btn-pulse 1.5s ease-in infinite alternate;
-}
-
-@keyframes chapter-opacity-fade {
-  from {
-    opacity: 0;
-  } to {
-    opacity: 1;
-  }
-}
-
-@utility chapter-opacity-fade-anim {
-  animation: chapter-opacity-fade 0.5s ease-out 1
-}
-
 @layer base {
   html,
   body {
@@ -77,6 +37,10 @@
 
   h2 {
     @apply text-3xl;
+  }
+
+  h3 {
+    @apply text-2xl;
   }
 
   h4 {
@@ -123,4 +87,77 @@
   /*--sans-serif: "Inter Variable", ui-sans-serif, sans-serif;
   --monospace: "Spline Sans Mono Variable", Menlo, Consolas, monospace;
   --monospace-font: 14px/1.5 var(--monospace); */
+}
+
+/* =============== ALL CHAPTERS =============== */
+@utility all-small-caps {
+  font-variant: all-small-caps;
+}
+
+@utility small-caps {
+  font-variant: small-caps;
+}
+
+@keyframes chapter-opacity-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@utility chapter-opacity-fade-anim {
+  animation: chapter-opacity-fade 0.5s ease-out 1;
+}
+
+@utility direction-rtl {
+  direction: rtl;
+}
+
+/* =============== CHAPTER 03 =============== */
+@utility slider-dna {
+  @apply 
+    direction-rtl
+
+    /* [&::-webkit-slider-thumb]:appearance-none
+    [&::-webkit-slider-thumb]:w-4
+    [&::-webkit-slider-thumb]:h-4
+    [&::-webkit-slider-thumb]:rounded-full
+    [&::-webkit-slider-thumb]:bg-blue-600
+    [&::-webkit-slider-thumb]:hover:bg-blue-700 */
+
+    [&::-moz-range-thumb]:hover:cursor-pointer
+    [&::-moz-range-thumb]:w-[14px]
+    [&::-moz-range-thumb]:h-full
+    [&::-moz-range-thumb]:rounded-[7px]
+    [&::-moz-range-thumb]:bg-white/75
+    [&::-moz-range-thumb]:border-1
+    [&::-moz-range-thumb]:border-(--theme-text)
+
+    [&::-moz-range-track]:h-[90%]
+    [&::-moz-range-track]:rounded-(--theme-border-r)
+    
+    [&::-moz-range-progress]:bg-white/70
+    [&::-moz-range-progress]:h-[90%]
+    [&::-moz-range-progress]:rounded-(--theme-border-r)
+}
+
+/* =============== CHAPTER 04 =============== */
+@property --timeline-btn-glow-size {
+  syntax: "<percentage>";
+  initial-value: 0%;
+  inherits: false;
+}
+
+@keyframes timeline-btn-pulse {
+  0% {
+    --timeline-btn-glow-size: 0%;
+  }
+  100% {
+    --timeline-btn-glow-size: 50%;
+  }
+}
+@utility timeline-btn-anim {
+  animation: timeline-btn-pulse 1.5s ease-in infinite alternate;
 }

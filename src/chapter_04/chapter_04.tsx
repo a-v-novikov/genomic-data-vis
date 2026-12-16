@@ -1,10 +1,10 @@
 import * as d3 from "d3";
-import { ChapterFrame } from "../common/frame_chapter.tsx";
+import { ChapterFrame } from "../components/frame_chapter.tsx";
 import { W_total } from "../chapter_01/phase_01/char_state.tsx";
 import { signal } from "@preact/signals";
 import { useState } from "preact/hooks";
 import type { ReactNode } from "preact/compat";
-import { PhaseFrame } from "../common/frame_phase.tsx";
+import { PhaseFrame } from "../components/frame_phase.tsx";
 
 export function Chapter04() {
   const yr_start = 1980;
@@ -37,32 +37,32 @@ export function Chapter04() {
     {
       year: 1988,
       text: "The Harvard Personal Genome Project is launched in the US.",
-      keyevent: true
+      keyevent: true,
     },
     {
       year: 2003,
       text: "The Harvard Personal Genome Project is launched in the US.",
-      keyevent: true
+      keyevent: true,
     },
     {
       year: 2012,
       text: "The Harvard Personal Genome Project is launched in the US.",
-      keyevent: true
+      keyevent: true,
     },
     {
       year: 2019,
       text: "The Harvard Personal Genome Project is launched in the US.",
-      keyevent: true
+      keyevent: true,
     },
     {
       year: 2020,
       text: "The Harvard Personal Genome Project is launched in the US.",
-      keyevent: true
+      keyevent: true,
     },
     {
       year: 2023,
       text: "The Harvard Personal Genome Project is launched in the US.",
-      keyevent: true
+      keyevent: true,
     },
   ];
   const cards_pgp: card[] = [
@@ -77,14 +77,14 @@ export function Chapter04() {
     {
       year: 2018,
       text: "Several DNA mutations that would have been expected by expert consensus to affect health of the participants had not done so, indicating that getting health data from the human genome was difficult.",
-      keyevent: true
+      keyevent: true,
     },
   ];
   const cards_anc: card[] = [
     {
       year: 1983,
       text: "Ancestry Publishing is founded.",
-      keyevent: true
+      keyevent: true,
     },
     {
       year: 1998,
@@ -97,24 +97,24 @@ export function Chapter04() {
     {
       year: 2021,
       text: "Ancestry.com helps in the solving of the George Seitz murder case.",
-      keyevent: true
+      keyevent: true,
     },
   ];
   const cards_23m: card[] = [
     {
       year: 2006,
       text: "23&Me is founded.",
-      keyevent: true
+      keyevent: true,
     },
     {
       year: 2007,
       text: "23&Me begins offering direct-to-consumer testing.",
-      keyevent: true
+      keyevent: true,
     },
     {
       year: 2010,
       text: "23andMe reports using its database to validate NIH-published work identifying mutations in the glucocerebrosidase gene as a risk factor for Parkinson's disease.",
-      keyevent: true
+      keyevent: true,
     },
     {
       year: 2015,
@@ -123,12 +123,12 @@ export function Chapter04() {
     {
       year: 2016,
       text: "23&Me uses self-reported customer data to identify 17 genetic loci associated with depression.",
-      keyevent: true
+      keyevent: true,
     },
     {
       year: 2026,
       text: "23&Me publishes data in Science showing that a single rare variant in EGFR dramatically increases risk for lung cancer.",
-      keyevent: true
+      keyevent: true,
     },
   ];
 
@@ -206,7 +206,9 @@ export function Chapter04() {
         )}
 
         {card_arr.map((card) => {
-          let [visibility, setVisibility] = useState(card.keyevent == undefined? false : card.keyevent);
+          let [visibility, setVisibility] = useState(
+            card.keyevent == undefined ? false : card.keyevent,
+          );
           return (
             <div
               id={"bubblecard_" + id + "_" + card.year.toString()}
@@ -259,6 +261,39 @@ export function Chapter04() {
     );
   }
 
+  const postItSize = 200;
+
+  const cardText = [
+    {
+      title: "Finding family",
+      text: "Placeholder about finding new family members",
+    },
+    {
+      title: "Ancestry insights",
+      text: "Placeholder about finding information on heritage",
+    },
+    {
+      title: "Personalized treatment",
+      text: "Placeholder about using genetic information to inform more specific treatment plans for certain illnesses",
+    },
+  ];
+
+  const [[x1, y1], setXY1] = useState([postItSize * 0.05, postItSize * 0.05]);
+  const [[x2, y2], setXY2] = useState([postItSize * 0.05, postItSize * 0.05]);
+  const [[x3, y3], setXY3] = useState([postItSize * 0.05, postItSize * 0.05]);
+
+  const xState = [x1, x2, x3];
+  const yState = [y1, y2, y3];
+  const setXYState = [setXY1, setXY2, setXY3];
+
+  const globalPtsTfrm = [
+    { x: -110, y: -79 },
+    { x: 80, y: -40 },
+    { x: 170, y: -65 },
+    { x: 400, y: 60 },
+    { x: 420, y: -30 },
+  ];
+
   return (
     <ChapterFrame
       number={4}
@@ -268,6 +303,231 @@ export function Chapter04() {
       <PhaseFrame>
         <div
           id="scroller_phase1"
+          class="overflow-y-scroll w-full h-full flex flex-col gap-(--space-lg)"
+        >
+          <div class="w-full h-[1200px]">
+            <svg class="w-full h-[1200px]">
+              <defs>
+                <linearGradient
+                  id="indexcard"
+                  x1="0%"
+                  y1="0%"
+                  x2="0%"
+                  y2="14.5%"
+                  spreadMethod="repeat"
+                >
+                  <stop offset="0%" stop-color="var(--color-zinc-100)" />
+                  <stop offset="95%" stop-color="var(--color-zinc-100)" />
+                  <stop offset="95%" stop-color="var(--theme-blue)" />
+                  <stop offset="100%" stop-color="var(--theme-blue)" />
+                </linearGradient>
+              </defs>
+
+              <g id="cards">
+                {cardText.map((c, i) => {
+                  let rotateJitter = Math.trunc(Math.random() * 10 - 5);
+                  let distFromPostit = 450;
+                  let circleOX = 1100 / 2;
+                  let circleOY = 600;
+                  let degreeRad = ((40 + i * 50) / 180) * Math.PI;
+                  let distX = circleOX + Math.cos(degreeRad) * distFromPostit;
+                  let distY = circleOY - Math.sin(degreeRad) * distFromPostit;
+
+                  return (
+                    <g
+                      id={`card-${c.title}`}
+                      transform={`translate(${distX} ${distY})`}
+                    >
+                      <g
+                        id={`rotatedcard-${c.title}`}
+                        transform={`rotate(${rotateJitter}) translate(${-postItSize * 0.75} ${-postItSize * 0.5})`}
+                      >
+                        <rect
+                          fill="gray"
+                          opacity="0.5"
+                          height={postItSize}
+                          width={postItSize * 1.5}
+                          x={4}
+                          y={4}
+                          filter="blur(4px)"
+                        ></rect>
+
+                        <rect
+                          fill="url(#indexcard)"
+                          height={postItSize}
+                          width={postItSize * 1.5}
+                        ></rect>
+
+                        <foreignObject
+                          height={postItSize}
+                          width={postItSize * 1.5}
+                          xmlns="http://www.w3.org/1999/xhtml"
+                        >
+                          <div class="w-full h-full p-[7px] font-serif bg-zinc-100/75">
+                            <h3 class="mt-[19px]">{c.title}</h3>
+                            <p>{c.text}</p>
+                          </div>
+                        </foreignObject>
+
+                        <g
+                          id={`cover-${c.title}`}
+                          transform={`rotate(${Math.trunc((Math.random() - 0.5) * 6)}) translate(${xState[i]} ${yState[i]})`}
+                          onMouseOver={(ev) => {
+                            console.log("LLLLLL");
+                            setXYState[i]([distX * 400, distY * 400]);
+                          }}
+                        >
+                          <rect
+                            fill="gray"
+                            opacity="0.5"
+                            x={4}
+                            y={4}
+                            filter="blur(4px)"
+                            width={postItSize * 1.4}
+                            height={postItSize * 0.9}
+                          ></rect>
+                          <rect
+                            fill="var(--color-yellow-100)"
+                            width={postItSize * 1.4}
+                            height={postItSize * 0.9}
+                          ></rect>
+                          <text
+                            x={postItSize * 0.7}
+                            y={postItSize * 0.45}
+                            font-size={"3em"}
+                          >
+                            ?
+                          </text>
+                        </g>
+                      </g>
+
+                      <path
+                        opacity={0.7}
+                        stroke="var(--theme-red"
+                        fill="transparent"
+                        stroke-width={3}
+                        d={`M 0 ${-postItSize * 0.5} L ${-distX + 1100 / 2 - 5} ${-distY + ((1000 - postItSize) / 2 - 50)}`}
+                      ></path>
+
+                      <circle
+                        fill="var(--theme-blue)"
+                        r={10}
+                        cx={0}
+                        cy={-postItSize * 0.5}
+                      ></circle>
+                    </g>
+                  );
+                })}
+              </g>
+
+              <g id={`card-main`} transform={`translate(${400} ${720})`}>
+                <g
+                  id={`rotatedcard-main`}
+                  transform={`rotate(2) translate(${-postItSize * 0.75} ${-postItSize * 0.5})`}
+                >
+                  <rect
+                    fill="gray"
+                    opacity="0.5"
+                    height={postItSize * 2.5}
+                    width={postItSize * 3}
+                    x={4}
+                    y={4}
+                    filter="blur(4px)"
+                  ></rect>
+
+                  <rect height={postItSize * 2.5} width={postItSize * 3}></rect>
+
+                  <foreignObject
+                    height={postItSize * 2.5}
+                    width={postItSize * 3}
+                    xmlns="http://www.w3.org/1999/xhtml"
+                  >
+                    <div class="w-full h-full p-[20px] font-serif bg-zinc-100">
+                      <h3 class="mt-[19px]">Global research</h3>
+                      <p>
+                        Placeholder about more global abilities for genomic data
+                      </p>
+                    </div>
+                  </foreignObject>
+                </g>
+
+                {globalPtsTfrm.map((pt, i) => {
+                  return (
+                    <g>
+                      <path
+                        opacity={0.7}
+                        stroke="var(--theme-red"
+                        fill="transparent"
+                        stroke-width={3}
+                        d={`M ${pt.x} ${pt.y} L ${-400 + 1100 / 2 - 5} ${-720 + ((1000 - postItSize) / 2 - 50)}`}
+                      ></path>
+
+                      <circle
+                        fill="var(--theme-blue)"
+                        r={10}
+                        cx={pt.x}
+                        cy={pt.y}
+                      ></circle>
+                    </g>
+                  );
+                })}
+              </g>
+
+              <g
+                id="postit"
+                transform={`translate(${(1100 - postItSize) / 2} ${(1000 - postItSize) / 2 - 65})`}
+              >
+                <rect
+                  fill="gray"
+                  opacity="0.5"
+                  height={postItSize}
+                  width={postItSize}
+                  x={4}
+                  y={4}
+                  filter="blur(4px)"
+                ></rect>
+
+                <rect
+                  fill="var(--color-yellow-100)"
+                  height={postItSize}
+                  width={postItSize}
+                  x={0}
+                  y={0}
+                  rx={10}
+                  ry={10}
+                ></rect>
+                <rect
+                  fill="color-mix(in oklab, var(--color-yellow-200) 25%, var(--color-yellow-100) 75%)"
+                  height={postItSize / 7}
+                  width={postItSize}
+                  x={0}
+                  y={0}
+                  rx={10}
+                  ry={10}
+                ></rect>
+
+                <image
+                  href="src/assets/ch04/thinking.svg"
+                  height={postItSize * 0.8}
+                  width={postItSize * 0.8}
+                  x={postItSize * 0.1}
+                  y={postItSize * 0.1}
+                ></image>
+
+                <circle
+                  fill="var(--theme-blue)"
+                  r={10}
+                  cx={postItSize / 2 - 5}
+                  cy={12}
+                ></circle>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </PhaseFrame>
+      <PhaseFrame>
+        <div
+          id="scroller_phase2"
           class="overflow-y-scroll w-full h-full flex flex-col gap-(--space-lg)"
         >
           <div id="timelines_wrapper" class="relative w-full shrink-[0] h-max">

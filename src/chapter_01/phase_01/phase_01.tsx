@@ -1,4 +1,4 @@
-import { PhaseFrame } from "../../common/frame_phase";
+import { PhaseFrame } from "../../components/frame_phase";
 import { Concl } from "./concl/concl";
 import { Intro } from "./intro/intro";
 import { VisCard } from "./viscards/viscard";

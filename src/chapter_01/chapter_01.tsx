@@ -1,4 +1,4 @@
-import { ChapterFrame } from "../common/frame_chapter";
+import { ChapterFrame } from "../components/frame_chapter";
 import { Chapter01Phase01 } from "./phase_01/phase_01";
 import { Chapter01Phase02 } from "./phase_02/phase_02";
 

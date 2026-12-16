@@ -1,9 +1,11 @@
 import { signal } from "@preact/signals";
-import type { ReactNode } from "preact/compat";
+import { useState, type ReactNode } from "preact/compat";
 
 export type VisCardProps = {
   children?: ReactNode;
   title?: string;
+  startsOpen?: boolean
+  canToggle?:boolean
 };
 
 let open_fc = signal(false);
@@ -47,7 +49,9 @@ function toggleOpen(card: string) {
   }
 }
 
-export function VisCard({ children, title = "title" }: VisCardProps = {}) {
+export function VisCard({ children, title = "title", startsOpen = false, canToggle = true }: VisCardProps = {}) {
+  const [cardOpen, setCardOpen] = useState(startsOpen || !canToggle)
+
   return (
     <div
       id={`viscard_${title}`}
@@ -57,14 +61,14 @@ export function VisCard({ children, title = "title" }: VisCardProps = {}) {
         class="w-full flex justify-between"
         onClick={() => {
           console.log("Clicked " + title + " viscard");
-          toggleOpen(title);
+          if (canToggle) setCardOpen(!cardOpen);
         }}
       >
         <h2 class="capitalize">{title}</h2>
-        <h2>{getCardSignal(title)!.value ? "−" : "+"}</h2>
+        {canToggle && <h2>{cardOpen ? "−" : "+"}</h2>}
       </div>
 
-      {getCardSignal(title)!.value && (
+      {cardOpen && (
         <div id={`viscont_${title}`} class="p-(--space-md)">
           {children}
         </div>

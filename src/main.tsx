@@ -11,10 +11,11 @@ const timeline_news = "var(--color-zinc-200)";
 
 export function Main({ children }: MainProps = {}) {
   const numCh = children ? toChildArray(children).length : 1;
-  const [currentCh, setCurrentCh] = useState(2);
+  const [currentCh, setCurrentCh] = useState(0);
 
   useEffect(() => {
     const handleKeyDown = async (ev: { key: string }) => {
+      console.log(ev.key)
       switch (ev.key) {
         case "ArrowRight":
           if (currentCh < numCh - 1) {
@@ -52,7 +53,7 @@ export function Main({ children }: MainProps = {}) {
             return (
               <>
                 <button
-                  class="h-[16px] w-[16px] rounded-[8px] p-[4px]"
+                  class={`h-[16px] w-[16px] rounded-[8px] p-[4px]`}
                   style={`background-color: ${currentCh >= i ? timeline_seen : timeline_news}`}
                   onClick={(ev) => {
                     setCurrentCh(i);

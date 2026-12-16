@@ -15,8 +15,8 @@ export function ChapterFrame({
   title = "title",
   subtitle = "subtitle",
 }: ChapterFrameProps = {}) {
-  const [curPhase, setCurPhase] = useState(0);
   const maxChildren = toChildArray(children).length;
+  const [curPhase, setCurPhase] = useState(maxChildren-1);
   const id = "chapter_" + number.toString();
 
   return (
