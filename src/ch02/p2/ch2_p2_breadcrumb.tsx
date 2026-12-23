@@ -22,18 +22,12 @@ export function Chapter02Phase02() {
 
   const n = 579; // Number of participants
 
-  // STATES
-  const [emphasis, setEmphasis] = useState(4);
-  const [showVotr, setShowVotr] = useState(false);
-  const [showPubl, setShowPubl] = useState(false);
-  const [showMeta, setShowMeta] = useState(false);
-  const show = [showVotr, showPubl, showMeta];
-  const setShow = [setShowVotr, setShowPubl, setShowMeta];
-
   // GROUPS
   type GroupProps = {
     stateIdx?: number;
     name?: string;
+    iconSrc?: string;
+    nTotal?: number;
     nUnique?: number;
     nInOverlapWithNext?: number;
     assignedPrime?: number;
@@ -45,18 +39,14 @@ export function Chapter02Phase02() {
   class Group {
     stateIdx: number;
     name: string;
+    iconSrc: string;
     nTotal: number;
+    nUnique: number;
     nInOverlapWithNext: number;
     assignedPrime: number;
     displayFill: string;
     displayCtr: Posn;
     displayRadius: number;
-    // private displaySVGLayerBG: d3.Selection<
-    //   SVGGElement,
-    //   unknown,
-    //   HTMLElement,
-    //   any
-    // >;
     private displaySVGLayer: d3.Selection<
       SVGGElement,
       unknown,
@@ -66,8 +56,10 @@ export function Chapter02Phase02() {
 
     constructor({
       stateIdx = 0,
-      name="",
-      nUnique: nTotal = 0,
+      name = "",
+      iconSrc = "",
+      nTotal = 0,
+      nUnique = 0,
       nInOverlapWithNext = 0,
       assignedPrime = 1,
       displayFill = "black",
@@ -75,15 +67,16 @@ export function Chapter02Phase02() {
       displayRadius = 0,
     }: GroupProps = {}) {
       this.stateIdx = stateIdx;
-      this.name = name
+      this.name = name;
+      this.iconSrc = iconSrc;
       this.nTotal = nTotal;
+      this.nUnique = nUnique;
       this.nInOverlapWithNext = nInOverlapWithNext;
       this.assignedPrime = assignedPrime;
       this.displayFill = displayFill;
       this.displayCtr = displayCtr;
       this.displayRadius = displayRadius;
       this.displaySVGLayer = d3.select("#______________________________");
-      // this.displaySVGLayerBG = d3.select("#______________________________");
     }
 
     isMember(membershipCoefficent: number): boolean {
@@ -105,40 +98,44 @@ export function Chapter02Phase02() {
       let ins = this.isPosnInGroup(memberPosition);
       let out = this.isPosnOutsideGroup(memberPosition);
       let f = this.isMember(membershipCoefficient) ? ins : out;
-
-      // console.log(f, membershipCoefficient, this.assignedPrime, ins, out); // memberPosition, this.displayCtr, this.displayRadius)
       return f;
     }
 
     initGroupLayerOnSVG(
       layerMain: d3.Selection<SVGGElement, unknown, HTMLElement, any>,
-      // layerBG: d3.Selection<SVGGElement, unknown, HTMLElement, any>,
     ) {
-      // this.displaySVGLayerBG = layerBG.append("g").attr("visibility", () => {
-      //   return show[this.stateIdx] ? "visible" : "hidden";
-      // });
-
       this.displaySVGLayer = layerMain
         .append("g")
-        .attr("visibility", () => {
-          return show[this.stateIdx] ? "visible" : "hidden";
-        })
         .attr("fill", this.displayFill)
-        .attr("opacity", this.stateIdx == emphasis ? 0.4 : 0.2);
+        .attr("opacity", 0.2);
     }
 
     getLayer() {
       return this.displaySVGLayer;
     }
-
-    // getLayerBG() {
-    //   return this.displaySVGLayerBG;
-    // }
   }
+
+  const grpMeta: Group = new Group({
+    stateIdx: 2,
+    name: "Metadata",
+    iconSrc: "/src/assets/ch02/meta.svg",
+    nTotal: 109,
+    nUnique: 80,
+    nInOverlapWithNext: 12,
+    assignedPrime: 5,
+    displayFill: "var(--theme-gray-60)",
+    displayCtr: {
+      x: ctr_W + Math.cos((Math.PI / 3) * 5) * grp_distFromCtrFactor * 1.1,
+      y: ctr_H + Math.sin((Math.PI / 3) * 5) * grp_distFromCtrFactor * 1.1,
+    },
+    displayRadius: vis_r * grp_rFactor,
+  });
 
   const grpVotr: Group = new Group({
     stateIdx: 0,
-    name: "Voters",
+    name: "Voter registries",
+    iconSrc: "/src/assets/ch02/votr.svg",
+    nTotal: 131,
     nUnique: 45,
     nInOverlapWithNext: 74,
     assignedPrime: 2,
@@ -153,8 +150,10 @@ export function Chapter02Phase02() {
   const grpPubl: Group = new Group({
     stateIdx: 1,
     name: "Public records",
+    iconSrc: "/src/assets/ch02/publ.svg",
+    nTotal: 156,
     nUnique: 65,
-    nInOverlapWithNext: 50,
+    nInOverlapWithNext: 17,
     assignedPrime: 3,
     displayFill: "var(--theme-blue)",
     displayCtr: {
@@ -164,23 +163,12 @@ export function Chapter02Phase02() {
     displayRadius: vis_r * grp_rFactor,
   });
 
-  const grpMeta: Group = new Group({
-    stateIdx: 2,
-    name: "Metadata",
-    nUnique: 65,
-    nInOverlapWithNext: 50,
-    assignedPrime: 5,
-    displayFill: "var(--theme-gray-60)",
-    displayCtr: {
-      x: ctr_W + Math.cos((Math.PI / 3) * 5) * grp_distFromCtrFactor * 1.1,
-      y: ctr_H + Math.sin((Math.PI / 3) * 5) * grp_distFromCtrFactor * 1.1,
-    },
-    displayRadius: vis_r * grp_rFactor,
-  });
+  let groups = [grpMeta, grpVotr, grpPubl];
 
-  let groups = [grpVotr, grpPubl, grpMeta];
 
-  // PARTICIPANT GROUPS
+
+
+  // CREATING PARTICIPANTS
 
   // Participant group membership array
   // If participant i is in a Group g, participantGrps[i] % g.assignedPrime == 0 is true else false
@@ -195,7 +183,7 @@ export function Chapter02Phase02() {
     const curGrp = groups[grpIdx];
     const nxtGrp = groups[(parseInt(grpIdx) + 1) % groups.length];
 
-    const curGrpSizeNonOverlap = curGrp.nTotal;
+    const curGrpSizeNonOverlap = curGrp.nUnique;
     const curGrpSizeOverlap = curGrp.nInOverlapWithNext;
     const curGrpPrime = curGrp.assignedPrime;
     const nxtGrpPrime = nxtGrp.assignedPrime;
@@ -300,7 +288,7 @@ export function Chapter02Phase02() {
     componentDidMount() {
       console.log("👉 MOUNT: chapter 3 breadcrumbs SVG");
       const debugDisplay = false;
-      const small_r = 2;
+      const small_r = 3;
       const svg = d3.select("#ch2_p1_svg");
 
       // Layer for the large circles showing group areas and overlap
@@ -311,18 +299,18 @@ export function Chapter02Phase02() {
       const layer_participantsGroupless = svg
         .append("g")
         .attr("id", "layer_participantsGroupless")
-        .attr("filter", "blur(2)")
-        // .attr("fill", "white")
-        .attr("fill", "var(--theme-text)")
-        .attr("stroke-width", 2);
+        .attr("filter", "blur(1.5)")
+        .attr("fill", "white")
+        .attr("stroke", "var(--theme-text)")
+        .attr("stroke-width", 1);
       // Layer for the colorful circles under the dots to show group membership
       const layer_groupColors = svg.append("g").attr("id", "layer_groupColors");
       // Layer for the participant dots
       const layer_participants = svg
         .append("g")
         .attr("id", "layer_participants")
-        // .attr("fill", "white")
-        .attr("fill", "var(--theme-text)")
+        .attr("fill", "white")
+        .attr("stroke", "var(--theme-text)")
         .attr("stroke-width", 1);
 
       groups.forEach((grp, i) => {
@@ -342,33 +330,29 @@ export function Chapter02Phase02() {
       });
 
       participantPosns.map((d, i) => {
-        let unblur = [false, false, false];
+        // let unblur = [false, false, false];
         let p = participantGrps[i];
+        let grpMember = false;
 
         for (let grpIdx in groups) {
           let g = groups[grpIdx];
           if (g.isMember(p)) {
-            unblur[grpIdx] = emphasis == g.stateIdx;
+            // unblur[grpIdx] = emphasis == g.stateIdx;
+            grpMember = true;
 
             g.getLayer()
               .append("circle")
               .attr("cx", d.dist_X)
               .attr("cy", d.dist_Y)
               .attr("r", d.clr_r * 1.5);
-            // .attr("filter", "blur(1)");
           }
         }
 
-        layer_participantsGroupless
+        let layer = grpMember
+          ? layer_participants
+          : layer_participantsGroupless;
+        layer
           .append("circle")
-          .attr("id", `personpt_blur_${d.id}`)
-          .attr("cx", d.dist_X)
-          .attr("cy", d.dist_Y)
-          .attr("r", small_r);
-
-        layer_participants
-          .append("circle")
-          .attr("opacity", unblur.includes(true) ? 1 : 0)
           .attr("id", `personpt_${d.id}`)
           .attr("cx", d.dist_X)
           .attr("cy", d.dist_Y)
@@ -379,13 +363,9 @@ export function Chapter02Phase02() {
     // Lifecycle: Called just before our component will be destroyed
     componentWillUnmount() {
       console.log("👈 UNMOUNT: chapter 3 breadcrumbs SVG");
-
-      // // stop when not renderable
-      // clearInterval(this.timer);
     }
 
     render() {
-      // let time = new Date(this.state.time).toLocaleTimeString();
       return <svg id="ch2_p1_svg" width={W} height={H}></svg>;
     }
   }
@@ -397,38 +377,97 @@ export function Chapter02Phase02() {
           <Ch02Phase01SVG></Ch02Phase01SVG>
 
           <div class="min-w-[10px]  grow-1 flex flex-col gap-(--space-md) items-center">
-            {[
-              { state: showMeta, setState: setShowMeta },
-              { state: showVotr, setState: setShowVotr },
-              { state: showPubl, setState: setShowPubl },
-            ].map((gp, i) => {
-              const txt = ["Metadata", "Voters", "Public records"];
-              const imgsrc = [
-                "/src/assets/ch02/meta.svg",
-                "/src/assets/ch02/votr.svg",
-                "/src/assets/ch02/publ.svg",
-              ];
+            {groups.map((group, i) => {
+              const grp = group
+              const grp_next = groups[(i + 1) % 3]
+              const grp_last = groups[(i + 2) % 3]
+
+              const id = grp.name.slice(0, 4);
+              const duration = 300;
               return (
                 <div
-                  class="grow-1 flex flex-col w-full p-[5px] gap-[5px]"
-                  onMouseOver={(ev) => {
-                    setEmphasis(i);
+                  class="grow-1 flex flex-col w-full p-[5px] gap-[5px] bg-zinc-100 hover:bg-(--theme-gray-05) rounded-(--theme-border-r)"
+                  onMouseEnter={async (ev) => {
+                    let layer = groups[i].getLayer();
+                    layer.transition().duration(duration).attr("opacity", 0.4);
+
+                    let cardtext = await d3.select(ev.currentTarget);
+                    cardtext
+                      .select(`#number_${id}`)
+                      .transition()
+                      .duration(duration)
+                      .style("transform", "scale(0.4)");
+
+                    cardtext
+                      .select(`#detail_${id}`)
+                      .transition()
+                      .duration(duration)
+                      .style("bottom", "0px")
+                      .style("opacity", "1");
                   }}
-                  onMouseOut={(ev) => {
-                    setEmphasis(4);
+                  onMouseLeave={async (ev) => {
+                    let layer = groups[i].getLayer();
+                    layer.transition().duration(duration).attr("opacity", 0.2);
+
+                    let cardtext = await d3.select(ev.currentTarget);
+                    cardtext
+                      .select(`#number_${id}`)
+                      .transition()
+                      .duration(duration)
+                      .style("transform", "scale(1)");
+
+                    cardtext
+                      .select(`#detail_${id}`)
+                      .transition()
+                      .duration(duration)
+                      .style("bottom", "-10px")
+                      .style("opacity", "0");
                   }}
                 >
-                  <button class="h-[50px] flex gap-[8px]">
+                  <div class="h-[45px] flex gap-[8px]">
                     <span class="p-[4px] h-full aspect-square">
-                      <img class="h-full shrink-0" src={imgsrc[i]}></img>
+                      <img class="h-full shrink-0" src={grp.iconSrc}></img>
                     </span>
-                    <span class="w-full flex items-center">{txt[i]}</span>
-                  </button>
+                    <span class="w-full flex items-center text-xl gap">
+                      {grp.name} identified
+                    </span>
+                  </div>
 
-                  <div
-                    class="w-full min-h-[10px] grow-1 bg-green-100"
-                    style={`opacity: ${gp.state ? 1 : 0}`}
-                  ></div>
+                  <div class="w-full min-h-[10px] grow-1 shrink-0 relative">
+                    <div
+                      id={`number_${id}`}
+                      class="w-full h-[50px] text-center text-8xl origin-top"
+                      style={`color: color-mix(in oklch, ${grp.displayFill} 70%, var(--theme-text) 30%)`}
+                    >
+                      <strong>{grp.nTotal}</strong>
+                    </div>
+                    <div
+                      id={`detail_${id}`}
+                      class="absolute opacity-0 bottom-[0%] p-[4px]"
+                    >
+                      <ul class="list-disc text-lg">
+                        <li>
+                          {grp.nUnique} were uniquely found this way
+                        </li>
+                        <li>
+                          {grp.nInOverlapWithNext} were also in{" "}
+                          <span
+                            style={`background-color: color-mix(in oklch, var(--theme-gray-05), ${groups[(i + 2) % 3].displayFill} 15%, var(--theme-text) 5%);`}
+                          >
+                            {grp_next.name.toLowerCase()}
+                          </span>
+                        </li>
+                        <li>
+                          {grp_last.nInOverlapWithNext} were also in{" "}
+                          <span
+                            style={`background-color: color-mix(in oklch, var(--theme-gray-05), ${groups[(i + 1) % 3].displayFill} 15%, var(--theme-text) 5%);`}
+                          >
+                            {grp_last.name.toLowerCase()}
+                          </span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
                 </div>
               );
             })}
