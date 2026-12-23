@@ -109,7 +109,7 @@ export class Group {
   export const grpMeta: Group = new Group({
     stateIdx: 2,
     name: "Metadata",
-    iconSrc: "/src/assets/ch02/meta.svg",
+    iconSrc: "/assets/ch02/meta.svg",
     nTotal: 109,
     nUnique: 80,
     nInOverlapWithNext: 12,
@@ -125,7 +125,7 @@ export class Group {
   export const grpVotr: Group = new Group({
     stateIdx: 0,
     name: "Voter registries",
-    iconSrc: "/src/assets/ch02/votr.svg",
+    iconSrc: "/assets/ch02/votr.svg",
     nTotal: 131,
     nUnique: 45,
     nInOverlapWithNext: 74,
@@ -141,7 +141,7 @@ export class Group {
   export const grpPubl: Group = new Group({
     stateIdx: 1,
     name: "Public records",
-    iconSrc: "/src/assets/ch02/publ.svg",
+    iconSrc: "/assets/ch02/publ.svg",
     nTotal: 156,
     nUnique: 65,
     nInOverlapWithNext: 17,

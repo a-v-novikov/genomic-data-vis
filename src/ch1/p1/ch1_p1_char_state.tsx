@@ -50,7 +50,7 @@ export const set_char_wt = (wt: number) => {
 
 // IMPORT AND SORT SVG
 const char_fc_paths_doc = await d3.svg(
-  "/src/assets/ch01/char/croodlelikes/pathsnew.svg",
+  "/assets/ch01/char/croodlelikes/pathsnew.svg",
 );
 console.log(char_fc_paths_doc);
 export const paths_svg = d3.select(char_fc_paths_doc.documentElement).remove();
