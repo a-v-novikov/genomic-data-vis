@@ -1,6 +1,6 @@
 import { Signal, signal } from "@preact/signals";
 import * as d3 from "d3";
-import { sc_optns, ec_optns, ag_m, wt_m, ht_m } from "./char_stats";
+import { sc_optns, ec_optns, ag_m, ht_m, wt_m } from "./ch1_p1_char_stats";
 
 // Other globals
 export const W_total = 1100;

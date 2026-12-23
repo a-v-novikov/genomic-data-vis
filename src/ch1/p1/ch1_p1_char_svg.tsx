@@ -10,7 +10,7 @@ import {
   char_sc,
   paths_svg,
   type CharacterFeatureGroup,
-} from "./char_state";
+} from "./ch1_p1_char_state";
 import type { RGBColor } from "d3";
 
 export type CharFeatureGroupHTMLProps = {

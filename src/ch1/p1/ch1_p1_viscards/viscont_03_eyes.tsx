@@ -1,5 +1,6 @@
 import * as d3 from "d3";
-import { W_total, char_ec } from "../char_state";
+import { W_total, char_ec } from "../ch1_p1_char_state";
+import { Stat } from "../../../components/hovertext_stat";
 
 const arr_phases = [0, 1, 2, 3];
 const ec_margin = 70;
@@ -54,9 +55,10 @@ export function VisContEyes() {
 
       <div id="postamble_ec">
         <p>
-          Accross each channel, eye color prediction shows very strong
-          correlation (~0.8). This is to be expected -- it is one of the most
-          genetically determined traits, with a heritability of 98%.
+          Accross each channel, eye color prediction shows{" "}
+          <Stat hoverText="~0.8"> a very strong correlation</Stat>. This is to
+          be expected -- it is one of the most genetically determined traits,
+          with a heritability of 98%.
         </p>
       </div>
     </div>

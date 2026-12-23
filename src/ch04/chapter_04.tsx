@@ -1,10 +1,9 @@
 import * as d3 from "d3";
 import { ChapterFrame } from "../components/frame_chapter.tsx";
-import { W_total } from "../chapter_01/phase_01/char_state.tsx";
 import { signal } from "@preact/signals";
 import { useState } from "preact/hooks";
 import type { ReactNode } from "preact/compat";
-import { PhaseFrame } from "../components/frame_phase.tsx";
+import { GLOBALWIDTH } from "../util.tsx";
 
 export function Chapter04() {
   const yr_start = 1980;
@@ -300,277 +299,270 @@ export function Chapter04() {
       title="What discoveries can genomic data help make?"
       subtitle="The wider impact"
     >
-      <PhaseFrame>
-        <div
-          id="scroller_phase1"
-          class="overflow-y-scroll w-full h-full flex flex-col gap-(--space-lg)"
-        >
-          <div class="w-full h-[1200px]">
-            <svg class="w-full h-[1200px]">
-              <defs>
-                <linearGradient
-                  id="indexcard"
-                  x1="0%"
-                  y1="0%"
-                  x2="0%"
-                  y2="14.5%"
-                  spreadMethod="repeat"
-                >
-                  <stop offset="0%" stop-color="var(--color-zinc-100)" />
-                  <stop offset="95%" stop-color="var(--color-zinc-100)" />
-                  <stop offset="95%" stop-color="var(--theme-blue)" />
-                  <stop offset="100%" stop-color="var(--theme-blue)" />
-                </linearGradient>
-              </defs>
+      {/* PHASE 01 */}
+      <div>
+        <div class="w-full h-[1200px]">
+          <svg class="w-full h-[1200px]">
+            <defs>
+              <linearGradient
+                id="indexcard"
+                x1="0%"
+                y1="0%"
+                x2="0%"
+                y2="14.5%"
+                spreadMethod="repeat"
+              >
+                <stop offset="0%" stop-color="var(--color-zinc-100)" />
+                <stop offset="95%" stop-color="var(--color-zinc-100)" />
+                <stop offset="95%" stop-color="var(--theme-blue)" />
+                <stop offset="100%" stop-color="var(--theme-blue)" />
+              </linearGradient>
+            </defs>
 
-              <g id="cards">
-                {cardText.map((c, i) => {
-                  let rotateJitter = Math.trunc(Math.random() * 10 - 5);
-                  let distFromPostit = 450;
-                  let circleOX = 1100 / 2;
-                  let circleOY = 600;
-                  let degreeRad = ((40 + i * 50) / 180) * Math.PI;
-                  let distX = circleOX + Math.cos(degreeRad) * distFromPostit;
-                  let distY = circleOY - Math.sin(degreeRad) * distFromPostit;
+            <g id="cards">
+              {cardText.map((c, i) => {
+                let rotateJitter = Math.trunc(Math.random() * 10 - 5);
+                let distFromPostit = 450;
+                let circleOX = 1100 / 2;
+                let circleOY = 600;
+                let degreeRad = ((40 + i * 50) / 180) * Math.PI;
+                let distX = circleOX + Math.cos(degreeRad) * distFromPostit;
+                let distY = circleOY - Math.sin(degreeRad) * distFromPostit;
 
-                  return (
+                return (
+                  <g
+                    id={`card-${c.title}`}
+                    transform={`translate(${distX} ${distY})`}
+                  >
                     <g
-                      id={`card-${c.title}`}
-                      transform={`translate(${distX} ${distY})`}
+                      id={`rotatedcard-${c.title}`}
+                      transform={`rotate(${rotateJitter}) translate(${-postItSize * 0.75} ${-postItSize * 0.5})`}
                     >
+                      <rect
+                        fill="gray"
+                        opacity="0.5"
+                        height={postItSize}
+                        width={postItSize * 1.5}
+                        x={4}
+                        y={4}
+                        filter="blur(4px)"
+                      ></rect>
+
+                      <rect
+                        fill="url(#indexcard)"
+                        height={postItSize}
+                        width={postItSize * 1.5}
+                      ></rect>
+
+                      <foreignObject
+                        height={postItSize}
+                        width={postItSize * 1.5}
+                        xmlns="http://www.w3.org/1999/xhtml"
+                      >
+                        <div class="w-full h-full p-[7px] font-serif bg-zinc-100/75">
+                          <h3 class="mt-[19px]">{c.title}</h3>
+                          <p>{c.text}</p>
+                        </div>
+                      </foreignObject>
+
                       <g
-                        id={`rotatedcard-${c.title}`}
-                        transform={`rotate(${rotateJitter}) translate(${-postItSize * 0.75} ${-postItSize * 0.5})`}
+                        id={`cover-${c.title}`}
+                        transform={`rotate(${Math.trunc((Math.random() - 0.5) * 6)}) translate(${xState[i]} ${yState[i]})`}
+                        onMouseOver={(ev) => {
+                          console.log("LLLLLL");
+                          setXYState[i]([distX * 400, distY * 400]);
+                        }}
                       >
                         <rect
                           fill="gray"
                           opacity="0.5"
-                          height={postItSize}
-                          width={postItSize * 1.5}
                           x={4}
                           y={4}
                           filter="blur(4px)"
+                          width={postItSize * 1.4}
+                          height={postItSize * 0.9}
                         ></rect>
-
                         <rect
-                          fill="url(#indexcard)"
-                          height={postItSize}
-                          width={postItSize * 1.5}
+                          fill="var(--color-yellow-100)"
+                          width={postItSize * 1.4}
+                          height={postItSize * 0.9}
                         ></rect>
-
-                        <foreignObject
-                          height={postItSize}
-                          width={postItSize * 1.5}
-                          xmlns="http://www.w3.org/1999/xhtml"
+                        <text
+                          x={postItSize * 0.7}
+                          y={postItSize * 0.45}
+                          font-size={"3em"}
                         >
-                          <div class="w-full h-full p-[7px] font-serif bg-zinc-100/75">
-                            <h3 class="mt-[19px]">{c.title}</h3>
-                            <p>{c.text}</p>
-                          </div>
-                        </foreignObject>
-
-                        <g
-                          id={`cover-${c.title}`}
-                          transform={`rotate(${Math.trunc((Math.random() - 0.5) * 6)}) translate(${xState[i]} ${yState[i]})`}
-                          onMouseOver={(ev) => {
-                            console.log("LLLLLL");
-                            setXYState[i]([distX * 400, distY * 400]);
-                          }}
-                        >
-                          <rect
-                            fill="gray"
-                            opacity="0.5"
-                            x={4}
-                            y={4}
-                            filter="blur(4px)"
-                            width={postItSize * 1.4}
-                            height={postItSize * 0.9}
-                          ></rect>
-                          <rect
-                            fill="var(--color-yellow-100)"
-                            width={postItSize * 1.4}
-                            height={postItSize * 0.9}
-                          ></rect>
-                          <text
-                            x={postItSize * 0.7}
-                            y={postItSize * 0.45}
-                            font-size={"3em"}
-                          >
-                            ?
-                          </text>
-                        </g>
+                          ?
+                        </text>
                       </g>
-
-                      <path
-                        opacity={0.7}
-                        stroke="var(--theme-red"
-                        fill="transparent"
-                        stroke-width={3}
-                        d={`M 0 ${-postItSize * 0.5} L ${-distX + 1100 / 2 - 5} ${-distY + ((1000 - postItSize) / 2 - 50)}`}
-                      ></path>
-
-                      <circle
-                        fill="var(--theme-blue)"
-                        r={10}
-                        cx={0}
-                        cy={-postItSize * 0.5}
-                      ></circle>
                     </g>
-                  );
-                })}
-              </g>
 
-              <g id={`card-main`} transform={`translate(${400} ${720})`}>
-                <g
-                  id={`rotatedcard-main`}
-                  transform={`rotate(2) translate(${-postItSize * 0.75} ${-postItSize * 0.5})`}
-                >
-                  <rect
-                    fill="gray"
-                    opacity="0.5"
-                    height={postItSize * 2.5}
-                    width={postItSize * 3}
-                    x={4}
-                    y={4}
-                    filter="blur(4px)"
-                  ></rect>
+                    <path
+                      opacity={0.7}
+                      stroke="var(--theme-red"
+                      fill="transparent"
+                      stroke-width={3}
+                      d={`M 0 ${-postItSize * 0.5} L ${-distX + 1100 / 2 - 5} ${-distY + ((1000 - postItSize) / 2 - 50)}`}
+                    ></path>
 
-                  <rect height={postItSize * 2.5} width={postItSize * 3}></rect>
+                    <circle
+                      fill="var(--theme-blue)"
+                      r={10}
+                      cx={0}
+                      cy={-postItSize * 0.5}
+                    ></circle>
+                  </g>
+                );
+              })}
+            </g>
 
-                  <foreignObject
-                    height={postItSize * 2.5}
-                    width={postItSize * 3}
-                    xmlns="http://www.w3.org/1999/xhtml"
-                  >
-                    <div class="w-full h-full p-[20px] font-serif bg-zinc-100">
-                      <h3 class="mt-[19px]">Global research</h3>
-                      <p>
-                        Placeholder about more global abilities for genomic data
-                      </p>
-                    </div>
-                  </foreignObject>
-                </g>
-
-                {globalPtsTfrm.map((pt, i) => {
-                  return (
-                    <g>
-                      <path
-                        opacity={0.7}
-                        stroke="var(--theme-red"
-                        fill="transparent"
-                        stroke-width={3}
-                        d={`M ${pt.x} ${pt.y} L ${-400 + 1100 / 2 - 5} ${-720 + ((1000 - postItSize) / 2 - 50)}`}
-                      ></path>
-
-                      <circle
-                        fill="var(--theme-blue)"
-                        r={10}
-                        cx={pt.x}
-                        cy={pt.y}
-                      ></circle>
-                    </g>
-                  );
-                })}
-              </g>
-
+            <g id={`card-main`} transform={`translate(${400} ${720})`}>
               <g
-                id="postit"
-                transform={`translate(${(1100 - postItSize) / 2} ${(1000 - postItSize) / 2 - 65})`}
+                id={`rotatedcard-main`}
+                transform={`rotate(2) translate(${-postItSize * 0.75} ${-postItSize * 0.5})`}
               >
                 <rect
                   fill="gray"
                   opacity="0.5"
-                  height={postItSize}
-                  width={postItSize}
+                  height={postItSize * 2.5}
+                  width={postItSize * 3}
                   x={4}
                   y={4}
                   filter="blur(4px)"
                 ></rect>
 
-                <rect
-                  fill="var(--color-yellow-100)"
-                  height={postItSize}
-                  width={postItSize}
-                  x={0}
-                  y={0}
-                  rx={10}
-                  ry={10}
-                ></rect>
-                <rect
-                  fill="color-mix(in oklab, var(--color-yellow-200) 25%, var(--color-yellow-100) 75%)"
-                  height={postItSize / 7}
-                  width={postItSize}
-                  x={0}
-                  y={0}
-                  rx={10}
-                  ry={10}
-                ></rect>
+                <rect height={postItSize * 2.5} width={postItSize * 3}></rect>
 
-                <image
-                  href="src/assets/ch04/thinking.svg"
-                  height={postItSize * 0.8}
-                  width={postItSize * 0.8}
-                  x={postItSize * 0.1}
-                  y={postItSize * 0.1}
-                ></image>
-
-                <circle
-                  fill="var(--theme-blue)"
-                  r={10}
-                  cx={postItSize / 2 - 5}
-                  cy={12}
-                ></circle>
+                <foreignObject
+                  height={postItSize * 2.5}
+                  width={postItSize * 3}
+                  xmlns="http://www.w3.org/1999/xhtml"
+                >
+                  <div class="w-full h-full p-[20px] font-serif bg-zinc-100">
+                    <h3 class="mt-[19px]">Global research</h3>
+                    <p>
+                      Placeholder about more global abilities for genomic data
+                    </p>
+                  </div>
+                </foreignObject>
               </g>
-            </svg>
-          </div>
+
+              {globalPtsTfrm.map((pt, i) => {
+                return (
+                  <g>
+                    <path
+                      opacity={0.7}
+                      stroke="var(--theme-red"
+                      fill="transparent"
+                      stroke-width={3}
+                      d={`M ${pt.x} ${pt.y} L ${-400 + 1100 / 2 - 5} ${-720 + ((1000 - postItSize) / 2 - 50)}`}
+                    ></path>
+
+                    <circle
+                      fill="var(--theme-blue)"
+                      r={10}
+                      cx={pt.x}
+                      cy={pt.y}
+                    ></circle>
+                  </g>
+                );
+              })}
+            </g>
+
+            <g
+              id="postit"
+              transform={`translate(${(1100 - postItSize) / 2} ${(1000 - postItSize) / 2 - 65})`}
+            >
+              <rect
+                fill="gray"
+                opacity="0.5"
+                height={postItSize}
+                width={postItSize}
+                x={4}
+                y={4}
+                filter="blur(4px)"
+              ></rect>
+
+              <rect
+                fill="var(--color-yellow-100)"
+                height={postItSize}
+                width={postItSize}
+                x={0}
+                y={0}
+                rx={10}
+                ry={10}
+              ></rect>
+              <rect
+                fill="color-mix(in oklab, var(--color-yellow-200) 25%, var(--color-yellow-100) 75%)"
+                height={postItSize / 7}
+                width={postItSize}
+                x={0}
+                y={0}
+                rx={10}
+                ry={10}
+              ></rect>
+
+              <image
+                href="src/assets/ch04/thinking.svg"
+                height={postItSize * 0.8}
+                width={postItSize * 0.8}
+                x={postItSize * 0.1}
+                y={postItSize * 0.1}
+              ></image>
+
+              <circle
+                fill="var(--theme-blue)"
+                r={10}
+                cx={postItSize / 2 - 5}
+                cy={12}
+              ></circle>
+            </g>
+          </svg>
         </div>
-      </PhaseFrame>
-      <PhaseFrame>
-        <div
-          id="scroller_phase2"
-          class="overflow-y-scroll w-full h-full flex flex-col gap-(--space-lg)"
-        >
-          <div id="timelines_wrapper" class="relative w-full shrink-[0] h-max">
-            <TimeLine
-              id="unsorted"
-              card_arr={cards_uns}
-              clr={clr_uns}
-              xpos={100}
-            ></TimeLine>
+      </div>
 
-            <TimeLineAxis
-              id="main"
-              clr={"var(--theme-text"}
-              xpos={W_total * 0.2}
-              ypos={timeline_pct(0)}
-            ></TimeLineAxis>
+      {/* PHASE 02 */}
+      <div>
+        <div id="timelines_wrapper" class="relative w-full shrink-[0] h-max">
+          <TimeLine
+            id="unsorted"
+            card_arr={cards_uns}
+            clr={clr_uns}
+            xpos={100}
+          ></TimeLine>
 
-            <TimeLine
-              create_axis={true}
-              id="23m"
-              card_arr={cards_23m}
-              clr={clr_23m}
-              xpos={W_total * 0.4}
-            ></TimeLine>
+          <TimeLineAxis
+            id="main"
+            clr={"var(--theme-text"}
+            xpos={GLOBALWIDTH * 0.2}
+            ypos={timeline_pct(0)}
+          ></TimeLineAxis>
 
-            <TimeLine
-              create_axis={true}
-              id="anc"
-              card_arr={cards_anc}
-              clr={clr_anc}
-              xpos={W_total * 0.6}
-            ></TimeLine>
+          <TimeLine
+            create_axis={true}
+            id="23m"
+            card_arr={cards_23m}
+            clr={clr_23m}
+            xpos={GLOBALWIDTH * 0.4}
+          ></TimeLine>
 
-            <TimeLine
-              create_axis={true}
-              id="pgp"
-              card_arr={cards_pgp}
-              clr={clr_pgp}
-              xpos={W_total * 0.8}
-            ></TimeLine>
-          </div>
+          <TimeLine
+            create_axis={true}
+            id="anc"
+            card_arr={cards_anc}
+            clr={clr_anc}
+            xpos={GLOBALWIDTH * 0.6}
+          ></TimeLine>
+
+          <TimeLine
+            create_axis={true}
+            id="pgp"
+            card_arr={cards_pgp}
+            clr={clr_pgp}
+            xpos={GLOBALWIDTH * 0.8}
+          ></TimeLine>
         </div>
-      </PhaseFrame>
+      </div>
     </ChapterFrame>
   );
 }

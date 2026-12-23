@@ -1,35 +1,36 @@
 import { signal } from "@preact/signals";
+import * as d3 from "d3";
+import { useState } from "preact/hooks";
+import { FullCard } from "../../components/contents_fullcard";
+import { correlatedValue } from "../../util";
 import {
-  char_ag,
+  char_sc,
   char_ec,
   char_ht,
-  char_sc,
   char_wt,
+  char_ag,
   predict_sc,
-} from "../char_state.tsx";
-import { CharSVG } from "../char_svg.tsx";
-import * as d3 from "d3";
-import { correlatedValue } from "../../../util";
-import { useState } from "preact/hooks";
+} from "./ch1_p1_char_state";
 import {
+  ec_corr_R,
+  ec_corr_G,
+  ec_corr_B,
+  ec_m_R,
+  ec_stddev_R,
+  ec_m_G,
+  ec_stddev_G,
+  ec_m_B,
+  ec_stddev_B,
   m_height_M,
   SD_height_M,
   r2_height_model4_M,
-  r2_weight_model4_M,
   wt_m,
   wt_SD,
+  r2_weight_model4_M,
   ag_m,
   ag_SD,
-  ec_corr_B,
-  ec_corr_G,
-  ec_corr_R,
-  ec_m_B,
-  ec_m_G,
-  ec_m_R,
-  ec_stddev_B,
-  ec_stddev_G,
-  ec_stddev_R,
-} from "../char_stats.tsx";
+} from "./ch1_p1_char_stats";
+import { CharSVG } from "./ch1_p1_char_svg";
 
 export function Concl() {
   const visw = 200;
@@ -41,17 +42,14 @@ export function Concl() {
   const [predicted_ag, set_predicted_ag] = useState(char_ag.value);
 
   return (
-    <div
-      id="container_intro"
-      class="w-full min-h-full flex flex-col gap-(--space-lg)"
-    >
+    <FullCard title="Ch01_Concl">
       <div class="w-[80%] h-full m-[auto] flex flex-col justify-center items-start">
         <h2>Predict!</h2>
         <p>
           Now, let's see what trait predictions can look like. While we don't
           have access to your persona's genomic data, we do have information
           about the correlations and error we can expect to see in predicting
-          certain traits. You will see a{" "}
+          certain traits. You will see a
           <strong>representative simulation</strong> based on these, so that you
           can compare them.
         </p>
@@ -186,6 +184,6 @@ export function Concl() {
           Simulate a prediction
         </button>
       </div>
-    </div>
+    </FullCard>
   );
 }

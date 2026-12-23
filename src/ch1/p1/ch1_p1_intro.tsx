@@ -11,9 +11,19 @@ import {
   set_char_sc,
   set_char_wt,
   shuffle_char_fc,
-} from "../char_state";
-import { CharSVG } from "../char_svg";
-import { ag_min, ag_max, ht_min, ht_max, wt_min, wt_max, sc_optns, ec_optns } from "../char_stats";
+} from "./ch1_p1_char_state.tsx";
+import { CharSVG } from "./ch1_p1_char_svg.tsx";
+import {
+  ag_min,
+  ag_max,
+  ht_min,
+  ht_max,
+  wt_min,
+  wt_max,
+  sc_optns,
+  ec_optns,
+} from "./ch1_p1_char_stats.tsx";
+import { FullCard } from "../../components/contents_fullcard.tsx";
 
 const swatch_size: number = 30;
 const r_traits = [
@@ -53,7 +63,11 @@ export function Intro() {
   };
   function CharEdit({ id, children }: CharEditProps = {}) {
     return (
-      <div id={id} class="flex flex-col my-[50px] justify-between" style={`opacity: ${editmode? 1 : 0}`}>
+      <div
+        id={id}
+        class="flex flex-col my-[50px] justify-between"
+        style={`opacity: ${editmode ? 1 : 0}`}
+      >
         {children}
       </div>
     );
@@ -67,11 +81,8 @@ export function Intro() {
   }
 
   return (
-    <div
-      id="container_intro"
-      class="w-full min-h-full flex flex-col gap-(--space-lg)"
-    >
-      <div class="w-[80%] h-full m-[auto] flex flex-col justify-center items-start"> 
+    <FullCard title="Ch01Intro">
+      <div class="w-[80%] h-full m-[auto] flex flex-col justify-center items-start">
         <h2>Pick Your Persona</h2>
         <p>
           This is your avatar, a recent donor of genomic data. Their identity
@@ -116,13 +127,21 @@ export function Intro() {
           </CharEdit>
 
           <div class="w-[360px] my-[10px] relative">
-            <div id="charedit" class="w-max m-[auto] flex flex-col" onClick={toggleEditMode}>
+            <div
+              id="charedit"
+              class="w-max m-[auto] flex flex-col"
+              onClick={toggleEditMode}
+            >
               <CharSVG width={200}></CharSVG>
               <div
                 class="self-end relative h-[38px] w-[38px] bg-(--theme-gray-05) p-[4px] rounded-(--theme-border-r) hover:cursor-pointer hover:bg-(--theme-gray-10)"
                 // onClick={toggleEditMode}
               >
-                <img src="/src/assets/ch01/char/pencil.svg" alt="" style="opacity: 0.7" />
+                <img
+                  src="/src/assets/ch01/char/pencil.svg"
+                  alt=""
+                  style="opacity: 0.7"
+                />
               </div>
             </div>
           </div>
@@ -167,6 +186,6 @@ export function Intro() {
           chapter.
         </p>
       </div>
-    </div>
+    </FullCard>
   );
 }

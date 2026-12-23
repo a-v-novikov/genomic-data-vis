@@ -1,5 +1,5 @@
 import * as d3 from "d3";
-import { W_total, char_sc } from "../char_state";
+import { W_total, char_sc } from "../ch1_p1_char_state";
 
 const arr_phases = [0, 1, 2, 3];
 const sc_margin = 70;

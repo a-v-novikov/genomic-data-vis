@@ -11,7 +11,7 @@ const timeline_news = "var(--color-zinc-200)";
 
 export function Main({ children }: MainProps = {}) {
   const numCh = children ? toChildArray(children).length : 1;
-  const [currentCh, setCurrentCh] = useState(0);
+  const [currentCh, setCurrentCh] = useState(2);
 
   useEffect(() => {
     const handleKeyDown = async (ev: { key: string }) => {
@@ -70,7 +70,9 @@ export function Main({ children }: MainProps = {}) {
       </span>
       <span class="w-full h-full flex bg-white items-center justify-center px-[120px] py-[80px]">
         {toChildArray(children).map((child, i) => {
-          return currentCh == i && child;
+          return <div style={`display: ${currentCh == i? "flex": "none"}`}>
+            {child}
+          </div>
         })}
       </span>
     </span>

@@ -1,3 +1,7 @@
+export const GLOBALWIDTH = 1100;
+export const GLOBALHEIGHT = 750;
+export const GLOBALWIDTH_STR: string = GLOBALWIDTH.toString();
+export const GLOBALHEIGHT_STR: string = GLOBALHEIGHT.toString();
 // Helpful functions
 export function trait_join(strs: string[]) {
   return strs.join("").toLowerCase().replace(/ /g, "");
@@ -88,4 +92,13 @@ export function shuffle(array: any[], rng: () => number) {
     [arr[i], arr[j]] = [arr[j], arr[i]];
   }
   return arr;
+}
+
+export interface Posn {
+  x: number;
+  y: number;
+}
+
+export function distSq(p1: Posn, p2: Posn) {
+  return (p2.x - p1.x) ** 2 + (p2.y - p1.y) ** 2
 }

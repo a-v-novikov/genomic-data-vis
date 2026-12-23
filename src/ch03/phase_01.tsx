@@ -1,6 +1,5 @@
 import { useState } from "preact/hooks";
 import { ChapterFrame } from "../components/frame_chapter";
-import { PhaseFrame } from "../components/frame_phase";
 import * as d3 from "d3";
 import {
   clamp,
@@ -261,7 +260,7 @@ export function Chapter03Phase01() {
   });
 
   return (
-    <PhaseFrame>
+    <>
       <div id="wrap-chooseavatar" class="flex gap-[40px] items-center">
         <p class="font-sans">Choose your avatar</p>
         {seeds.map((seed) => {
@@ -380,6 +379,6 @@ export function Chapter03Phase01() {
           ></input>
         </div>
       </div>
-    </PhaseFrame>
+    </>
   );
 }
