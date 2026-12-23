@@ -9,165 +9,9 @@ import {
   type Dispatch,
   type StateUpdater,
 } from "preact/hooks";
+import { n, vis_r, ctr_W, ctr_H, W, H, groups } from "../ch2_groups/ch2_groups";
 
 export function Chapter02Phase02() {
-  // GLOBAL VARS
-  const W = GLOBALHEIGHT * 0.9;
-  const H = GLOBALHEIGHT * 0.8;
-  const ctr_W = W / 2;
-  const ctr_H = H / 2;
-  const vis_r = GLOBALHEIGHT * 0.35;
-  const grp_distFromCtrFactor = vis_r;
-  const grp_rFactor = 1.2;
-
-  const n = 579; // Number of participants
-
-  // GROUPS
-  type GroupProps = {
-    stateIdx?: number;
-    name?: string;
-    iconSrc?: string;
-    nTotal?: number;
-    nUnique?: number;
-    nInOverlapWithNext?: number;
-    assignedPrime?: number;
-    displayFill?: string;
-    displayCtr?: Posn;
-    displayRadius?: number;
-  };
-
-  class Group {
-    stateIdx: number;
-    name: string;
-    iconSrc: string;
-    nTotal: number;
-    nUnique: number;
-    nInOverlapWithNext: number;
-    assignedPrime: number;
-    displayFill: string;
-    displayCtr: Posn;
-    displayRadius: number;
-    private displaySVGLayer: d3.Selection<
-      SVGGElement,
-      unknown,
-      HTMLElement,
-      any
-    >;
-
-    constructor({
-      stateIdx = 0,
-      name = "",
-      iconSrc = "",
-      nTotal = 0,
-      nUnique = 0,
-      nInOverlapWithNext = 0,
-      assignedPrime = 1,
-      displayFill = "black",
-      displayCtr = { x: 0, y: 0 },
-      displayRadius = 0,
-    }: GroupProps = {}) {
-      this.stateIdx = stateIdx;
-      this.name = name;
-      this.iconSrc = iconSrc;
-      this.nTotal = nTotal;
-      this.nUnique = nUnique;
-      this.nInOverlapWithNext = nInOverlapWithNext;
-      this.assignedPrime = assignedPrime;
-      this.displayFill = displayFill;
-      this.displayCtr = displayCtr;
-      this.displayRadius = displayRadius;
-      this.displaySVGLayer = d3.select("#______________________________");
-    }
-
-    isMember(membershipCoefficent: number): boolean {
-      return membershipCoefficent % this.assignedPrime == 0;
-    }
-
-    private isPosnInGroup(position: Posn): boolean {
-      return distSq(position, this.displayCtr) <= this.displayRadius ** 2;
-    }
-
-    private isPosnOutsideGroup(position: Posn): boolean {
-      return distSq(position, this.displayCtr) > this.displayRadius ** 2;
-    }
-
-    satisfiesGroupConstraints(
-      membershipCoefficient: number,
-      memberPosition: Posn,
-    ): boolean {
-      let ins = this.isPosnInGroup(memberPosition);
-      let out = this.isPosnOutsideGroup(memberPosition);
-      let f = this.isMember(membershipCoefficient) ? ins : out;
-      return f;
-    }
-
-    initGroupLayerOnSVG(
-      layerMain: d3.Selection<SVGGElement, unknown, HTMLElement, any>,
-    ) {
-      this.displaySVGLayer = layerMain
-        .append("g")
-        .attr("fill", this.displayFill)
-        .attr("opacity", 0.2);
-    }
-
-    getLayer() {
-      return this.displaySVGLayer;
-    }
-  }
-
-  const grpMeta: Group = new Group({
-    stateIdx: 2,
-    name: "Metadata",
-    iconSrc: "/src/assets/ch02/meta.svg",
-    nTotal: 109,
-    nUnique: 80,
-    nInOverlapWithNext: 12,
-    assignedPrime: 5,
-    displayFill: "var(--theme-gray-60)",
-    displayCtr: {
-      x: ctr_W + Math.cos((Math.PI / 3) * 5) * grp_distFromCtrFactor * 1.1,
-      y: ctr_H + Math.sin((Math.PI / 3) * 5) * grp_distFromCtrFactor * 1.1,
-    },
-    displayRadius: vis_r * grp_rFactor,
-  });
-
-  const grpVotr: Group = new Group({
-    stateIdx: 0,
-    name: "Voter registries",
-    iconSrc: "/src/assets/ch02/votr.svg",
-    nTotal: 131,
-    nUnique: 45,
-    nInOverlapWithNext: 74,
-    assignedPrime: 2,
-    displayFill: "var(--theme-red)",
-    displayCtr: {
-      x: ctr_W + Math.cos(Math.PI / 3) * grp_distFromCtrFactor,
-      y: ctr_H + Math.sin(Math.PI / 3) * grp_distFromCtrFactor,
-    },
-    displayRadius: vis_r * grp_rFactor,
-  });
-
-  const grpPubl: Group = new Group({
-    stateIdx: 1,
-    name: "Public records",
-    iconSrc: "/src/assets/ch02/publ.svg",
-    nTotal: 156,
-    nUnique: 65,
-    nInOverlapWithNext: 17,
-    assignedPrime: 3,
-    displayFill: "var(--theme-blue)",
-    displayCtr: {
-      x: ctr_W + Math.cos(Math.PI) * grp_distFromCtrFactor,
-      y: ctr_H + Math.sin(Math.PI) * grp_distFromCtrFactor,
-    },
-    displayRadius: vis_r * grp_rFactor,
-  });
-
-  let groups = [grpMeta, grpVotr, grpPubl];
-
-
-
-
   // CREATING PARTICIPANTS
 
   // Participant group membership array
@@ -202,6 +46,7 @@ export function Chapter02Phase02() {
 
     start_interval = end_interval;
   }
+  console.log(participantGrps)
 
   // Setting positions for all participants
   const participantPosns = useMemo<
