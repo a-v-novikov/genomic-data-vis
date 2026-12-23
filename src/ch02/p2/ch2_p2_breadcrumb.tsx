@@ -1,13 +1,11 @@
 import { Cite } from "../../components/hovertext_cite";
 import { VisCard } from "../../components/contents_viscard";
-import { distSq, GLOBALHEIGHT, type Posn } from "../../util";
+import {  type Posn } from "../../util";
 import * as d3 from "d3";
 import { Component } from "preact";
 import {
   useMemo,
-  useState,
-  type Dispatch,
-  type StateUpdater,
+  
 } from "preact/hooks";
 import { n, vis_r, ctr_W, ctr_H, W, H, groups } from "../ch2_groups/ch2_groups";
 
@@ -158,7 +156,7 @@ export function Chapter02Phase02() {
         .attr("stroke", "var(--theme-text)")
         .attr("stroke-width", 1);
 
-      groups.forEach((grp, i) => {
+      groups.forEach((grp) => {
         // Group circles for debug
         if (debugDisplay) {
           layer_groupDebugDisplay

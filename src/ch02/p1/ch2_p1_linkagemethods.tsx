@@ -1,5 +1,4 @@
 import { VisCard } from "../../components/contents_viscard";
-import { Cite } from "../../components/hovertext_cite";
 import { groups } from "../ch2_groups/ch2_groups";
 
 export function Chapter02Phase01() {

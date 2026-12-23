@@ -1,7 +1,6 @@
 import { render } from "preact";
 import "./tailwind.css";
 import { Main } from "./main";
-import { useState, type StateUpdater } from "preact/hooks";
 import { Chapter01 } from "./ch1/ch1";
 import { Chapter02 } from "./ch02/ch2";
 import { Chapter03 } from "./ch03/chapter_03";
