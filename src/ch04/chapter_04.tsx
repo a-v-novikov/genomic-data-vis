@@ -4,6 +4,7 @@ import { signal } from "@preact/signals";
 import { useState } from "preact/hooks";
 import type { ReactNode } from "preact/compat";
 import { GLOBALWIDTH } from "../util.tsx";
+import img_thinking from "../assets/ch04/thinking.svg"
 
 export function Chapter04() {
   const yr_start = 1980;
@@ -503,7 +504,7 @@ export function Chapter04() {
               ></rect>
 
               <image
-                href="src/assets/ch04/thinking.svg"
+                href={img_thinking}
                 height={postItSize * 0.8}
                 width={postItSize * 0.8}
                 x={postItSize * 0.1}

@@ -1,6 +1,8 @@
 import * as d3 from "d3";
 import { W_total, char_ec } from "../ch1_p1_char_state";
 import { Stat } from "../../../components/hovertext_stat";
+import img_ecidea from "../../../assets/ch01/p1/ecidea.png";
+
 
 const arr_phases = [0, 1, 2, 3];
 const ec_margin = 70;
@@ -13,7 +15,6 @@ const ec_H_split = Math.round((ec_W_box * 0.85) / 3);
 const ec_gap_split = (ec_W_box - 3 * ec_H_split) / 2;
 
 export function VisContEyes() {
-  const ideaurl = "/src/assets/ch01/char/ecidea.png";
   const visradius = 10;
 
   return (
@@ -33,7 +34,7 @@ export function VisContEyes() {
           </p>
         </div>
         <div style="padding: 0px ${20}px; margin: auto; width: max-content;">
-          <img src={ideaurl} style="height: 300px;"></img>
+          <img src={img_ecidea} style="height: 300px;"></img>
         </div>
       </div>
 

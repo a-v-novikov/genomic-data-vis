@@ -1,4 +1,5 @@
 import { VisCard } from "../../components/contents_viscard";
+import img_jameswatson from "../../assets/ch01/james-watson.svg"
 
 export function Chapter01Phase02() {
   const transmissibles_rows = [
@@ -69,7 +70,7 @@ export function Chapter01Phase02() {
       <VisCard title="James Watson" canToggle={false}>
         <div>
           <div class="flex gap-[15px]">
-            <img class="w-[20%]" src="src/assets/ch01/james-watson.svg"></img>
+            <img class="w-[20%]" src={img_jameswatson}></img>
             <span class="w-[70%] flex flex-col justify-around">
               <p>
                 James Watson was a well-known researcher in genetics. Upon his

@@ -1,5 +1,6 @@
 import * as d3 from "d3";
 import { W_total, char_sc } from "../ch1_p1_char_state";
+import img_scidea from "../../../assets/ch01/p1/scidea.png";
 
 const arr_phases = [0, 1, 2, 3];
 const sc_margin = 70;
@@ -12,7 +13,6 @@ const sc_H_split = Math.round((sc_W_box * 0.85) / 3);
 const sc_gap_split = (sc_W_box - 3 * sc_H_split) / 2;
 
 export function VisContSkin() {
-  const ideaurl = "/src/assets/ch01/char/scidea.png";
   const visradius = 10;
 
   return (
@@ -38,7 +38,7 @@ export function VisContSkin() {
           </p>
         </div>
         <div style="padding: 0px ${20}px; margin: auto; width: max-content;">
-          <img src={ideaurl} style="height: 320px;"></img>
+          <img src={img_scidea} style="height: 320px;"></img>
         </div>
       </div>
 

@@ -2,6 +2,9 @@
 
 import * as d3 from "d3";
 import { GLOBALHEIGHT, distSq, type Posn } from "../../util";
+import img_iconmeta from "../../assets/ch02/meta.svg"
+import img_iconvotr from "../../assets/ch02/votr.svg"
+import img_iconpubl from "../../assets/ch02/publ.svg"
 
  // GLOBAL VARS
   export const W = GLOBALHEIGHT * 0.9;
@@ -109,7 +112,7 @@ export class Group {
   export const grpMeta: Group = new Group({
     stateIdx: 2,
     name: "Metadata",
-    iconSrc: "src/assets/ch02/meta.svg",
+    iconSrc: img_iconmeta,
     nTotal: 109,
     nUnique: 80,
     nInOverlapWithNext: 12,
@@ -125,7 +128,7 @@ export class Group {
   export const grpVotr: Group = new Group({
     stateIdx: 0,
     name: "Voter registries",
-    iconSrc: "src/assets/ch02/votr.svg",
+    iconSrc: img_iconvotr,
     nTotal: 131,
     nUnique: 45,
     nInOverlapWithNext: 74,
@@ -141,7 +144,7 @@ export class Group {
   export const grpPubl: Group = new Group({
     stateIdx: 1,
     name: "Public records",
-    iconSrc: "src/assets/ch02/publ.svg",
+    iconSrc: img_iconpubl,
     nTotal: 156,
     nUnique: 65,
     nInOverlapWithNext: 17,

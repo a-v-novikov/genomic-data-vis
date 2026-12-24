@@ -31,6 +31,7 @@ import {
   ag_SD,
 } from "./ch1_p1_char_stats";
 import { CharSVG } from "./ch1_p1_char_svg";
+import img_fightcloud from "../../assets/ch01/p1/fight-cloud.gif"
 
 export function Concl() {
   const visw = 200;
@@ -77,7 +78,7 @@ export function Concl() {
             id="cover"
             class="absolute top-[-52px] right-[-65px] h-[115%] opacity-[0]"
           >
-            <img src="src/assets/ch01/fight-cloud.gif" class="h-[110%]"></img>
+            <img src={img_fightcloud} class="h-[110%]"></img>
           </div>
         </div>
         <button

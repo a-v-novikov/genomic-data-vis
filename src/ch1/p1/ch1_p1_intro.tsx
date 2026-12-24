@@ -24,6 +24,7 @@ import {
   ec_optns,
 } from "./ch1_p1_char_stats.tsx";
 import { FullCard } from "../../components/contents_fullcard.tsx";
+import img_pencil from "../../assets/ch01/p1/pencil.svg"
 
 const swatch_size: number = 30;
 const r_traits = [
@@ -138,7 +139,7 @@ export function Intro() {
                 // onClick={toggleEditMode}
               >
                 <img
-                  src="src/assets/ch01/char/pencil.svg"
+                  src={img_pencil}
                   alt=""
                   style="opacity: 0.7"
                 />
