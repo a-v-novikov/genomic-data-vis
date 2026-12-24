@@ -1,7 +1,8 @@
 import { Cite } from "../../components/hovertext_cite";
 import { VisCard } from "../../components/contents_viscard";
 import {  type Posn } from "../../util";
-import * as d3 from "d3";
+import { select } from 'd3-selection';
+import { transition } from 'd3-transition';
 import { Component } from "preact";
 import {
   useMemo,
@@ -132,7 +133,7 @@ export function Chapter02Phase02() {
       console.log("👉 MOUNT: chapter 3 breadcrumbs SVG");
       const debugDisplay = false;
       const small_r = 3;
-      const svg = d3.select("#ch2_p1_svg");
+      const svg = select("#ch2_p1_svg");
 
       // Layer for the large circles showing group areas and overlap
       const layer_groupDebugDisplay = svg
@@ -232,9 +233,9 @@ export function Chapter02Phase02() {
                   class="grow-1 flex flex-col w-full p-[5px] gap-[5px] bg-zinc-100 hover:bg-(--theme-gray-05) rounded-(--theme-border-r)"
                   onMouseEnter={async (ev) => {
                     let layer = groups[i].getLayer();
-                    d3.select(layer.node()).transition().duration(duration).attr("opacity", 0.4);
+                    select(layer.node()).transition().duration(duration).attr("opacity", 0.4);
 
-                    let cardtext = await d3.select(ev.currentTarget);
+                    let cardtext = await select(ev.currentTarget);
                     cardtext
                       .select(`#number_${id}`)
                       .transition()
@@ -249,10 +250,10 @@ export function Chapter02Phase02() {
                       .style("opacity", "1");
                   }}
                   onMouseLeave={async (ev) => {
-                    let layer: d3.Selection<SVGGElement, unknown, HTMLElement, any> = groups[i].getLayer();
-                    layer.transition().duration(duration).attr("opacity", 0.2);
+                    let layer = groups[i].getLayer();
+                    select(layer.node()).transition().duration(duration).attr("opacity", 0.2);
 
-                    let cardtext = await d3.select(ev.currentTarget);
+                    let cardtext = await select(ev.currentTarget);
                     cardtext
                       .select(`#number_${id}`)
                       .transition()
