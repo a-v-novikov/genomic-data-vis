@@ -1,5 +1,5 @@
 import { render } from "preact";
-import "./tailwind.css";
+// import "./tailwind.css";
 import { Main } from "./main";
 import { Chapter01 } from "./ch1/ch1";
 import { Chapter02 } from "./ch02/ch2";
