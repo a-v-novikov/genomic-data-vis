@@ -33,27 +33,27 @@
   }
 
   h1 {
-    @apply text-4xl;
-  }
-
-  h2 {
     @apply text-3xl;
   }
 
-  h3 {
+  h2 {
     @apply text-2xl;
   }
 
+  h3 {
+    @apply text-xl;
+  }
+
   h4 {
-    @apply text-lg text-(--theme-gray-40) capitalize small-caps;
+    @apply text-base text-(--theme-gray-40) capitalize small-caps;
   }
 
   h5 {
-    @apply text-sm text-(--theme-gray-40);
+    @apply text-xs text-(--theme-gray-40);
   }
 
   p {
-    @apply text-lg;
+    @apply text-base;
   }
 }
 

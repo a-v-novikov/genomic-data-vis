@@ -1,5 +1,5 @@
-export const GLOBALWIDTH = 1100;
-export const GLOBALHEIGHT = 750;
+export const GLOBALWIDTH = 1050;
+export const GLOBALHEIGHT = 700;
 export const GLOBALWIDTH_STR: string = GLOBALWIDTH.toString();
 export const GLOBALHEIGHT_STR: string = GLOBALHEIGHT.toString();
 // Helpful functions

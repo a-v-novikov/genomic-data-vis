@@ -21,7 +21,7 @@ export function Chapter01() {
       <Intro></Intro>
 
       <span class="w-full flex flex-col gap-(--space-xl)">
-        <VisCard title={"face"}>
+        <VisCard title={"Face"}>
           <VisContFace></VisContFace>
         </VisCard>
         <VisCard title={"Skin color"}>

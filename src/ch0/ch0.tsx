@@ -9,15 +9,15 @@ export function Chapter00() {
     >
       <div>
         <h2>Who shares their data?</h2>
-        Hello
+        WIP
       </div>
       <div>
         <h2>Why bother?</h2>
-        Hello
+        WIP
       </div>
       <div>
         <h2>What happens to my data after it is collected?</h2>
-        Hello
+        WIP
       </div>
     </ChapterFrame>
   );

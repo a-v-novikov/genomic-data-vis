@@ -271,7 +271,7 @@ export function Chapter02Phase02() {
                     <span class="p-[4px] h-full aspect-square">
                       <img class="h-full shrink-0" src={grp.iconSrc}></img>
                     </span>
-                    <span class="w-full flex items-center text-xl gap">
+                    <span class="w-full flex items-center text-lg gap">
                       {grp.name} identified
                     </span>
                   </div>
@@ -288,11 +288,11 @@ export function Chapter02Phase02() {
                       id={`detail_${id}`}
                       class="absolute opacity-0 bottom-[0%] p-[4px]"
                     >
-                      <ul class="list-disc text-lg">
-                        <li>
+                      <ul class="list-disc">
+                        <li class="text-base">
                           {grp.nUnique} were uniquely found this way
                         </li>
-                        <li>
+                        <li class="text-base">
                           {grp.nInOverlapWithNext} were also in{" "}
                           <span
                             style={`background-color: color-mix(in oklch, var(--theme-gray-05), ${groups[(i + 2) % 3].displayFill} 15%, var(--theme-text) 5%);`}
@@ -300,7 +300,7 @@ export function Chapter02Phase02() {
                             {grp_next.name.toLowerCase()}
                           </span>
                         </li>
-                        <li>
+                        <li class="text-base">
                           {grp_last.nInOverlapWithNext} were also in{" "}
                           <span
                             style={`background-color: color-mix(in oklch, var(--theme-gray-05), ${groups[(i + 1) % 3].displayFill} 15%, var(--theme-text) 5%);`}
