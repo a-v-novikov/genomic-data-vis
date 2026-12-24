@@ -232,7 +232,7 @@ export function Chapter02Phase02() {
                   class="grow-1 flex flex-col w-full p-[5px] gap-[5px] bg-zinc-100 hover:bg-(--theme-gray-05) rounded-(--theme-border-r)"
                   onMouseEnter={async (ev) => {
                     let layer = groups[i].getLayer();
-                    layer.transition().duration(duration).attr("opacity", 0.4);
+                    d3.select(layer.node()).transition().duration(duration).attr("opacity", 0.4);
 
                     let cardtext = await d3.select(ev.currentTarget);
                     cardtext
@@ -249,7 +249,7 @@ export function Chapter02Phase02() {
                       .style("opacity", "1");
                   }}
                   onMouseLeave={async (ev) => {
-                    let layer = groups[i].getLayer();
+                    let layer: d3.Selection<SVGGElement, unknown, HTMLElement, any> = groups[i].getLayer();
                     layer.transition().duration(duration).attr("opacity", 0.2);
 
                     let cardtext = await d3.select(ev.currentTarget);
