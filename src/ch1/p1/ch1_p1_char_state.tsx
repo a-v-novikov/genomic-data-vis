@@ -1,4 +1,4 @@
-import { Signal, signal } from "@preact/signals";
+import { signal } from "@preact/signals";
 import * as d3 from "d3";
 import { sc_optns, ec_optns, ag_m, ht_m, wt_m } from "./ch1_p1_char_stats";
 
@@ -50,7 +50,7 @@ export const set_char_wt = (wt: number) => {
 
 // IMPORT AND SORT SVG
 const char_fc_paths_doc = await d3.svg(
-  'src/assets/ch01/char/croodlelikes/pathsnew.svg',
+  'src/assets/ch01/char/croodlelikes/pathsnew.svg'
 );
 console.log(char_fc_paths_doc);
 export const paths_svg = d3.select(char_fc_paths_doc.documentElement).remove();
@@ -299,7 +299,7 @@ async function load_skinsamples(image_url: string) {
 }
 
 var skinsamples_grps: d3.InternMap<d3.RGBColor, Sample[]>;
-await load_skinsamples("/src/assets/ch01/char/skinsamples.png");
+await load_skinsamples("src/assets/ch01/char/skinsamples.png");
 
 export async function predict_sc(
   observed_sc: d3.RGBColor,

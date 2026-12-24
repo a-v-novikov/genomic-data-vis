@@ -138,7 +138,7 @@ export function Intro() {
                 // onClick={toggleEditMode}
               >
                 <img
-                  src="/src/assets/ch01/char/pencil.svg"
+                  src="src/assets/ch01/char/pencil.svg"
                   alt=""
                   style="opacity: 0.7"
                 />

@@ -77,7 +77,7 @@ export function Concl() {
             id="cover"
             class="absolute top-[-52px] right-[-65px] h-[115%] opacity-[0]"
           >
-            <img src="/src/assets/ch01/fight-cloud.gif" class="h-[110%]"></img>
+            <img src="src/assets/ch01/fight-cloud.gif" class="h-[110%]"></img>
           </div>
         </div>
         <button
